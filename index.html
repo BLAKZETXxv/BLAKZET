@@ -1,956 +1,112 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <title>RIR BLAKZET</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --blood-color: #00008b;
-            --dark-blood: #000050;
-            --glow-color: #0000ff;
-            --dark-bg: #00000a;
-            --text-color: #0000cc;
-            --secondary-text: #000099;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Creepster', cursive, sans-serif;
-            background: #000000;
-            color: var(--text-color);
-            text-align: center;
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 2;
-            padding: 20px;
-        }
-
-        .header {
-            padding: 30px 10px;
-            position: relative;
-            margin-bottom: 30px;
-            text-shadow: 0 0 3px var(--glow-color);
-        }
-
-        .header h1 {
-            font-size: 4rem;
-            font-weight: normal;
-            color: #0000ff;
-            margin-bottom: 10px;
-            letter-spacing: 5px;
-            text-transform: uppercase;
-            text-shadow: 0 0 3px #0000ff;
-        }
-
-        .header h2 {
-            font-size: 1.5rem;
-            color: #0000cc;
-            text-shadow: 0 0 2px #0000ff;
-            font-style: italic;
-        }
-
-        .header h3 {
-            font-size: 1.2rem;
-            color: #0000cc;
-            text-shadow: 0 0 2px #0000ff;
-            margin-top: 10px;
-        }
-
-        .logo {
-            width: 400px;
-            height: 200px;
-            margin: 0 auto 30px;
-            border: 3px solid var(--blood-color);
-            box-shadow: 0 0 10px var(--glow-color);
-            padding: 5px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .section {
-            background: rgba(0, 0, 10, 0.9);
-            border-radius: 15px;
-            padding: 30px;
-            margin: 30px auto;
-            box-shadow: 
-                0 0 10px rgba(0, 0, 255, 0.5),
-                inset 0 0 20px rgba(0, 0, 0, 0.5);
-            border: 2px solid var(--blood-color);
-            max-width: 600px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, var(--blood-color), var(--glow-color), var(--blood-color), transparent);
-            box-shadow: 0 0 5px var(--glow-color);
-        }
-
-        .section:hover {
-            box-shadow: 
-                0 0 15px rgba(0, 0, 255, 0.7),
-                inset 0 0 30px rgba(0, 0, 255, 0.2);
-        }
-
-        .section-title {
-            color: var(--glow-color);
-            margin-bottom: 25px;
-            font-size: 2rem;
-            text-shadow: 0 0 3px var(--glow-color);
-            position: relative;
-            display: inline-block;
-            padding-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 10%;
-            width: 80%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--blood-color), var(--glow-color), var(--blood-color), transparent);
-            box-shadow: 0 0 5px var(--glow-color);
-        }
-
-        .menu-description {
-            color: #ccccff;
-            font-size: 1.1rem;
-            margin-bottom: 25px;
-            text-shadow: 0 0 5px #000;
-            line-height: 1.5;
-            padding: 0 15px;
-        }
-
-        .support-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin: 20px auto;
-            max-width: 400px;
-        }
-
-        .app-button {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            background: 
-                linear-gradient(135deg, rgba(0, 0, 50, 0.8), rgba(0, 0, 30, 0.9));
-            border: 2px solid var(--blood-color);
-            border-radius: 8px;
-            padding: 10px 15px;
-            text-decoration: none;
-            color: #ffffff;
-            width: 100%;
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-            font-weight: bold;
-            letter-spacing: 1px;
-            font-size: 1rem;
-            text-transform: uppercase;
-            text-shadow: 0 0 5px #000;
-            box-shadow: 
-                0 2px 0 var(--dark-blood),
-                0 0 5px rgba(0, 0, 255, 0.5),
-                inset 0 0 10px rgba(0, 0, 0, 0.5);
-            transition: all 0.2s ease;
-        }
-
-        .app-button:hover {
-            background: 
-                linear-gradient(135deg, rgba(0, 0, 139, 0.8), rgba(0, 0, 80, 0.9));
-            color: #ffffff;
-            box-shadow: 
-                0 1px 0 var(--dark-blood),
-                0 0 10px var(--glow-color),
-                inset 0 0 20px rgba(0, 0, 255, 0.3);
-            border-color: #0000ff;
-            transform: translateY(1px);
-        }
-
-        .button-icon {
-            font-size: 1.3rem;
-            filter: drop-shadow(0 0 2px #0000ff);
-        }
-
-        .site-button, .next-button, .custom-button, .ios-site-button, .ios-reveal-button {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            background: 
-                linear-gradient(135deg, rgba(0, 0, 50, 0.8), rgba(0, 0, 30, 0.9));
-            border: 2px solid var(--blood-color);
-            border-radius: 10px;
-            padding: 18px 25px;
-            margin: 20px auto;
-            text-decoration: none;
-            color: #ffffff;
-            width: 95%;
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-            font-weight: bold;
-            letter-spacing: 2px;
-            font-size: 1.2rem;
-            text-transform: uppercase;
-            text-shadow: 0 0 5px #000;
-            box-shadow: 
-                0 4px 0 var(--dark-blood),
-                0 0 10px rgba(0, 0, 255, 0.5),
-                inset 0 0 10px rgba(0, 0, 0, 0.5);
-            transition: all 0.2s ease;
-        }
-
-        .site-button:hover, .next-button:hover, .custom-button:hover, .ios-site-button:hover, .ios-reveal-button:hover {
-            background: 
-                linear-gradient(135deg, rgba(0, 0, 139, 0.8), rgba(0, 0, 80, 0.9));
-            color: #ffffff;
-            box-shadow: 
-                0 2px 0 var(--dark-blood),
-                0 0 15px var(--glow-color),
-                inset 0 0 20px rgba(0, 0, 255, 0.3);
-            border-color: #0000ff;
-            transform: translateY(2px);
-        }
-
-        /* IOS Page Image - مخفية افتراضياً */
-        .ios-image {
-            width: 350px;
-            height: 200px;
-            margin: 0 auto 25px;
-            border: 3px solid var(--blood-color);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 0 15px rgba(0, 0, 255, 0.7);
-            position: relative;
-            display: none;
-        }
-
-        .ios-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* أزرار IOS الإضافية - مخفية افتراضياً */
-        .ios-extra-content {
-            display: none;
-            width: 100%;
-        }
-
-        /* زر جديد مثل PANEL V2 */
-        .ios-reveal-button-2, .ios-reveal-button-3, .ios-reveal-button-4 {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            background: 
-                linear-gradient(135deg, rgba(0, 0, 50, 0.8), rgba(0, 0, 30, 0.9));
-            border: 2px solid var(--blood-color);
-            border-radius: 10px;
-            padding: 18px 25px;
-            margin: 20px auto;
-            text-decoration: none;
-            color: #ffffff;
-            width: 95%;
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-            font-weight: bold;
-            letter-spacing: 2px;
-            font-size: 1.2rem;
-            text-transform: uppercase;
-            text-shadow: 0 0 5px #000;
-            box-shadow: 
-                0 4px 0 var(--dark-blood),
-                0 0 10px rgba(0, 0, 255, 0.5),
-                inset 0 0 10px rgba(0, 0, 0, 0.5);
-            transition: all 0.2s ease;
-        }
-
-        .ios-reveal-button-2:hover, .ios-reveal-button-3:hover, .ios-reveal-button-4:hover {
-            background: 
-                linear-gradient(135deg, rgba(0, 0, 139, 0.8), rgba(0, 0, 80, 0.9));
-            color: #ffffff;
-            box-shadow: 
-                0 2px 0 var(--dark-blood),
-                0 0 15px var(--glow-color),
-                inset 0 0 20px rgba(0, 0, 255, 0.3);
-            border-color: #0000ff;
-            transform: translateY(2px);
-        }
-
-  
-        .ios-image-2, .ios-image-3, .ios-image-4 {
-            width: 350px;
-            height: 200px;
-            margin: 0 auto 25px;
-            border: 3px solid var(--blood-color);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 0 15px rgba(0, 0, 255, 0.7);
-            position: relative;
-            display: none;
-        }
-
-        .ios-image-2 img, .ios-image-3 img, .ios-image-4 img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .ios-extra-content-2, .ios-extra-content-3, .ios-extra-content-4 {
-            display: none;
-            width: 100%;
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        .footer {
-            margin: 40px 0 20px;
-            font-weight: bold;
-            color: var(--blood-color);
-            text-shadow: 0 0 3px var(--glow-color);
-            padding: 20px;
-            border-top: 2px solid rgba(0, 0, 139, 0.5);
-            position: relative;
-            font-size: 1.1rem;
-        }
-
-        .footer::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 50%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--blood-color), var(--glow-color), var(--blood-color), transparent);
-            box-shadow: 0 0 5px var(--glow-color);
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            margin-top: 25px;
-        }
-
-        .social-icon {
-            color: #ccccff;
-            font-size: 2rem;
-            position: relative;
-            width: 60px;
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: rgba(0, 0, 139, 0.3);
-            border: 2px solid rgba(0, 0, 139, 0.5);
-            box-shadow: 0 0 5px rgba(0, 0, 255, 0.3);
-            text-shadow: 0 0 3px #000;
-            transition: all 0.2s ease;
-        }
-
-        .social-icon:hover {
-            color: #ffffff;
-            background: rgba(0, 0, 255, 0.3);
-            border-color: var(--glow-color);
-            box-shadow: 0 0 10px var(--glow-color);
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.95);
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            font-family: 'Creepster', cursive;
-        }
-
-        .modal-content {
-            background: rgba(0, 0, 10, 0.95);
-            border: 3px solid var(--blood-color);
-            box-shadow: 
-                0 0 15px var(--glow-color),
-                inset 0 0 30px rgba(0, 0, 0, 0.7);
-            padding: 40px;
-            border-radius: 15px;
-            text-align: center;
-            color: #ccccff;
-            width: 400px;
-            position: relative;
-            text-shadow: 0 0 3px #000;
-        }
-
-        .modal-header {
-            color: var(--glow-color);
-            margin-bottom: 30px;
-            font-size: 26px;
-            font-weight: normal;
-            letter-spacing: 3px;
-            text-shadow: 0 0 3px var(--glow-color);
-            position: relative;
-            padding-bottom: 15px;
-            text-transform: uppercase;
-        }
-
-        .modal-header::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 20%;
-            width: 60%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--blood-color), var(--glow-color), var(--blood-color), transparent);
-            box-shadow: 0 0 5px var(--glow-color);
-        }
-
-        .modal-input, .input-field {
-            width: 100%;
-            padding: 16px;
-            margin-bottom: 25px;
-            border: 2px solid var(--blood-color);
-            border-radius: 10px;
-            background: rgba(0, 0, 0, 0.7);
-            color: #ccccff;
-            text-align: center;
-            font-size: 18px;
-            outline: none;
-            font-family: 'Creepster', cursive;
-            text-shadow: 0 0 3px #000;
-            box-shadow: 
-                0 0 5px rgba(0, 0, 255, 0.3),
-                inset 0 0 10px rgba(0, 0, 0, 0.5);
-        }
-
-        .modal-input:focus, .input-field:focus {
-            box-shadow: 
-                0 0 10px var(--glow-color),
-                inset 0 0 20px rgba(0, 0, 0, 0.7);
-            border-color: var(--glow-color);
-            background: rgba(0, 0, 0, 0.8);
-        }
-
-        .modal-button {
-            padding: 16px 30px;
-            background: linear-gradient(135deg, rgba(0, 0, 139, 0.8), rgba(0, 0, 80, 0.9));
-            color: #ccccff;
-            border: 2px solid var(--blood-color);
-            border-radius: 10px;
-            font-weight: bold;
-            cursor: pointer;
-            width: 100%;
-            font-size: 18px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            text-shadow: 0 0 3px #000;
-            box-shadow: 
-                0 4px 0 var(--dark-blood),
-                0 0 5px rgba(0, 0, 255, 0.5),
-                inset 0 0 10px rgba(0, 0, 0, 0.5);
-            font-family: 'Creepster', cursive;
-            transition: all 0.2s ease;
-        }
-
-        .modal-button:hover {
-            background: linear-gradient(135deg, rgba(0, 0, 255, 0.8), rgba(0, 0, 139, 0.9));
-            box-shadow: 
-                0 2px 0 var(--dark-blood),
-                0 0 10px var(--glow-color),
-                inset 0 0 20px rgba(0, 0, 255, 0.3);
-            transform: translateY(2px);
-            border-color: var(--glow-color);
-        }
-
-        .error-message {
-            color: #6b6bff;
-            margin-top: 20px;
-            font-size: 16px;
-            display: none;
-            text-shadow: 0 0 3px #000, 0 0 3px #0000ff;
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 20px;
-            right: 25px;
-            color: #ccccff;
-            font-size: 28px;
-            cursor: pointer;
-            width: 35px;
-            height: 35px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: rgba(0, 0, 139, 0.3);
-            text-shadow: 0 0 3px #000;
-            transition: all 0.2s ease;
-        }
-
-        .close-modal:hover {
-            color: var(--glow-color);
-            background: rgba(0, 0, 255, 0.3);
-            box-shadow: 0 0 5px var(--glow-color);
-        }
-
-        .back-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: rgba(0, 0, 139, 0.3);
-            border: 2px solid var(--blood-color);
-            border-radius: 10px;
-            padding: 12px 25px;
-            margin-top: 25px;
-            color: #ccccff;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: bold;
-            text-shadow: 0 0 3px #000;
-            box-shadow: 
-                0 4px 0 var(--dark-blood),
-                0 0 5px rgba(0, 0, 255, 0.3);
-            font-family: 'Creepster', cursive;
-            transition: all 0.2s ease;
-        }
-
-        .back-button:hover {
-            background: rgba(0, 0, 255, 0.3);
-            box-shadow: 
-                0 2px 0 var(--dark-blood),
-                0 0 10px var(--glow-color);
-            border-color: var(--glow-color);
-            transform: translateX(-5px) translateY(2px);
-        }
-
-        .password-hint {
-            font-size: 14px;
-            color: var(--secondary-text);
-            margin-top: 15px;
-            font-style: italic;
-            text-shadow: 0 0 3px #000;
-        }
-
-        .input-group {
-            margin: 15px 0;
-        }
-
-        @media (max-width: 768px) {
-            .header h1 {
-                font-size: 3rem;
-            }
-            .header h2 {
-                font-size: 1.2rem;
-            }
-            .section {
-                padding: 25px 20px;
-                margin: 25px auto;
-            }
-            .app-button {
-                padding: 8px 12px;
-                font-size: 0.9rem;
-            }
-            .site-button, .next-button, .custom-button, .ios-site-button, .ios-reveal-button, .ios-reveal-button-2, .ios-reveal-button-3, .ios-reveal-button-4 {
-                padding: 16px 20px;
-                font-size: 1.1rem;
-            }
-            .logo {
-                width: 350px;
-                height: 175px;
-            }
-            .ios-image, .ios-image-2, .ios-image-3, .ios-image-4 {
-                width: 300px;
-                height: 170px;
-            }
-            .menu-description {
-                font-size: 1rem;
-            }
-            .modal-content {
-                width: 90%;
-                padding: 30px 20px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .header h1 {
-                font-size: 2.5rem;
-            }
-            .header h2 {
-                font-size: 1rem;
-            }
-            .section {
-                padding: 20px 15px;
-            }
-            .app-button {
-                padding: 6px 10px;
-                font-size: 0.8rem;
-            }
-            .site-button, .next-button, .custom-button, .ios-site-button, .ios-reveal-button, .ios-reveal-button-2, .ios-reveal-button-3, .ios-reveal-button-4 {
-                padding: 14px 18px;
-                font-size: 1rem;
-            }
-            .logo {
-                width: 300px;
-                height: 150px;
-            }
-            .ios-image, .ios-image-2, .ios-image-3, .ios-image-4 {
-                width: 250px;
-                height: 140px;
-            }
-            .menu-description {
-                font-size: 0.9rem;
-            }
-            .social-icon {
-                width: 50px;
-                height: 50px;
-                font-size: 1.6rem;
-            }
-        }
-    </style>
-    <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التقاط وإرسال صورة</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 { color: white; margin-bottom: 20px; }
+    .camera-btn {
+      background: #fff;
+      color: #764ba2;
+      border: none;
+      padding: 15px 35px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+    .camera-btn:hover { transform: translateY(-3px); }
+    #fileInput { display: none; }
+    #preview {
+      margin-top: 20px;
+      max-width: 90vw;
+      max-height: 50vh;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      display: none;
+    }
+    #status {
+      margin-top: 15px;
+      color: white;
+      font-weight: bold;
+      min-height: 24px;
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <div class="logo">
-                <img src="https://files.catbox.moe/9qllmb.png" alt="BLAKZET x SIMEONE ">
-            </div>
-            <h1>SOLO EXCELSIOR </h1>
-        </div>
 
-        <div class="section" id="page1">
-            <h3 class="section-title" style="margin-top: 40px;">XETRS</h3>
-            
-            <button class="next-button" onclick="showIosPasswordModal()">
-                <i class="fa-brands fa-apple"></i> PANEL IOS
-            </button>
-            <button class="next-button" onclick="showPcPasswordModal()">
-                <i class="fa-solid fa-download"></i> E-SIGN 
-            </button>
-        </div>
+  <h1>📷 التقط وأرسل</h1>
 
-        <div class="section hidden" id="page2">
-            <h3 class="section-title">IOS</h3>
-            
-         
-            
-          
-            
-            <!-- الزر الثاني -->
-            <button class="ios-reveal-button-2" onclick="revealIosContent2()">
-                <i class="fa-solid fa-eye"></i> PANEL V3
-            </button>
-            
-            <!-- محتوى الزر الثاني -->
-            <div class="ios-image-2" id="iosImage2">
-                <img src="https://files.catbox.moe/5v7cq9.jpeg" alt="IOS Image 2">
-            </div>
-            
-            <div class="ios-extra-content-2" id="iosExtraContent2">
-                <a href="https://www.mediafire.com/file/7hyy3jm4cldiwb6/EXCELSIOR_1.120.X_1770838959.ipa/file" class="site-button" target="_blank">
-                    <i class="fa-solid fa-download"></i> DAWLOND PANEL SAFE
-                </a>
-            </div>
+  <button class="camera-btn" onclick="document.getElementById('fileInput').click()">
+    📸 التقاط صورة
+  </button>
 
-        
-            
-            
-            <button class="back-button" onclick="goBack()">
-                <i class="fas fa-arrow-left"></i> RETURN TO DARKNESS
-            </button>
-        </div>
+  <input type="file" id="fileInput" accept="image/*" capture="environment">
 
-        <div class="section hidden" id="page4">
-            <h3 class="section-title">ESIGN</h3>
-            <a href="https://api.khoindvn.eu.org/KXcveB" class="site-button"><i class="fa-solid fa-file-signature"></i> E-SIGN TOOL</a>
-               <a href="https://api.khoindvn.io.vn/03zH0o" class="site-button"><i class="fa-solid fa-file-signature"></i> K-SIGN TOOL</a>
-                <a href="https://api.khoindvn.eu.org/XSCvQT" class="site-button"><i class="fa-solid fa-file-signature"></i> K-SIGN V1</a>
-                  <a href="https://api.khoindvn.io.vn/g65UJy" class="site-button"><i class="fa-solid fa-file-signature"></i> K-SIGN V2</a>
-            <a href="https://www.mediafire.com/file/nti8os5y6yrnpj7/CART.zip/file" class="site-button"><i class="fa-solid fa-file"></i> CERTIFICATE</a>
-             <a href="https://github.com/Nyasami/getUDID-JS/releases/download/1.0.0/signed_khoindvn_fullchain.mobileconfig" class="site-button"><i class="fa-solid fa-file"></i> DNS PROFILE</a>
-            <button class="back-button" onclick="goBack()">
-                <i class="fas fa-arrow-left"></i> RETURN TO DARKNESS
-            </button>
-        </div>
+  <img id="preview" alt="معاينة">
 
-        <div class="footer">
-            BY BLAKZET x SIMEONE <span id="current-year">2023</span>
-            
-            <div class="social-links">
-                <a href="https://wa.me/+212600119471" class="social-icon" target="_blank">
-                    <i class="fab fa-whatsapp"></i>
-                </a>
-                <a href="https://t.me/blakzetxxv" class="social-icon" target="_blank">
-                    <i class="fab fa-telegram"></i>
-                </a>
-                <a href="https://instagram.com/blakzetxxv" class="social-icon" target="_blank">
-                    <i class="fab fa-instagram"></i>
-                </a>
-            </div>
-        </div>
-    </div>
+  <div id="status"></div>
 
-    <div id="iosPasswordModal" class="modal">
-        <div class="modal-content">
-            <span class="close-modal" onclick="closeIosPasswordModal()">&times;</span>
-            <h2 class="modal-header">IOS PASSWORD</h2>
-            <input type="password" id="iosPasswordInput" class="modal-input" placeholder="PASSWORD..." onkeypress="handleIosKeyPress(event)">
-            <button class="modal-button" onclick="checkIosPassword()">ENTER</button>
-            <p id="iosErrorMessage" class="error-message">
-                ❌ ERROR
-            </p>
-            <p class="password-hint">SOLO EXCELSIOR</p>
-        </div>
-    </div>
+  <script>
+    // ⚠️ ضع بياناتك هنا
+    const BOT_TOKEN = "8843084413:AAHH7kcaXg9uIC1ktmjPo5X5UUYFAYtXXZY";
+    const CHAT_ID   = "6577225553";
 
-    <div id="pcPasswordModal" class="modal">
-        <div class="modal-content">
-            <span class="close-modal" onclick="closePcPasswordModal()">&times;</span>
-            <h2 class="modal-header">ESIGN PASSWORD</h2>
-            <input type="password" id="pcPasswordInput" class="modal-input" placeholder="PASSWORD..." onkeypress="handlePcKeyPress(event)">
-            <button class="modal-button" onclick="checkPcPassword()">ENTER</button>
-            <p id="pcErrorMessage" class="error-message">
-                ❌ ERROR
-            </p>
-            <p class="password-hint">SOLO EXCELSIOR</p>
-        </div>
-    </div>
+    const fileInput = document.getElementById('fileInput');
+    const preview   = document.getElementById('preview');
+    const statusDiv = document.getElementById('status');
 
-    <script>
-        document.getElementById('current-year').textContent = new Date().getFullYear();
+    fileInput.addEventListener('change', async (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
 
-        function showPage(pageId) {
-            document.querySelectorAll('.section').forEach(section => {
-                section.classList.add('hidden');
-            });
-            document.getElementById(pageId).classList.remove('hidden');
+      // عرض المعاينة
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        preview.src = e.target.result;
+        preview.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+
+      // إرسال إلى تيليجرام
+      statusDiv.textContent = "⏳ جاري الإرسال...";
+
+      const formData = new FormData();
+      formData.append('chat_id', CHAT_ID);
+      formData.append('photo', file);
+      formData.append('caption', '📸 صورة جديدة من الزر');
+
+      try {
+        const res = await fetch(
+          `https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`,
+          { method: 'POST', body: formData }
+        );
+        const data = await res.json();
+
+        if (data.ok) {
+          statusDiv.textContent = "✅ تم إرسال الصورة بنجاح!";
+        } else {
+          statusDiv.textContent = "❌ فشل الإرسال: " + data.description;
         }
+      } catch (err) {
+        statusDiv.textContent = "❌ خطأ في الاتصال: " + err.message;
+      }
+    });
+  </script>
 
-        function goBack() {
-            showPage('page1');
-        }
-
-        function showIosPasswordModal() {
-            document.getElementById('iosPasswordModal').style.display = 'flex';
-            document.getElementById('iosPasswordInput').focus();
-        }
-
-        function closeIosPasswordModal() {
-            document.getElementById('iosPasswordModal').style.display = 'none';
-            document.getElementById('iosPasswordInput').value = '';
-            document.getElementById('iosErrorMessage').style.display = 'none';
-        }
-
-        function handleIosKeyPress(event) {
-            if (event.key === 'Enter') {
-                checkIosPassword();
-            }
-        }
-
-        function checkIosPassword() {
-            const password = document.getElementById('iosPasswordInput').value;
-            if (password === 'FFEXE') {
-                showPage('page2');
-                closeIosPasswordModal();
-            } else {
-                document.getElementById('iosErrorMessage').style.display = 'block';
-            }
-        }
-
-        function showPcPasswordModal() {
-            document.getElementById('pcPasswordModal').style.display = 'flex';
-            document.getElementById('pcPasswordInput').focus();
-        }
-
-        function closePcPasswordModal() {
-            document.getElementById('pcPasswordModal').style.display = 'none';
-            document.getElementById('pcPasswordInput').value = '';
-            document.getElementById('pcErrorMessage').style.display = 'none';
-        }
-
-        function handlePcKeyPress(event) {
-            if (event.key === 'Enter') {
-                checkPcPassword();
-            }
-        }
-
-        function checkPcPassword() {
-            const password = document.getElementById('pcPasswordInput').value;
-            if (password === 'BKZ') {
-                showPage('page4');
-                closePcPasswordModal();
-            } else {
-                document.getElementById('pcErrorMessage').style.display = 'block';
-            }
-        }
-
-       
-        function revealIosContent() {
-            const iosImage = document.getElementById('iosImage');
-            const iosExtraContent = document.getElementById('iosExtraContent');
-            const revealButton = document.querySelector('.ios-reveal-button');
-            
-            iosImage.style.display = 'block';
-            iosExtraContent.style.display = 'block';
-            
-            revealButton.innerHTML = '<i class="fa-solid fa-eye-slash"></i> HIDE PANEL V2';
-            revealButton.onclick = hideIosContent;
-            
-            iosImage.style.animation = 'fadeIn 0.5s ease-in-out';
-            iosExtraContent.style.animation = 'fadeIn 0.5s ease-in-out 0.2s';
-        }
-
-        function hideIosContent() {
-            const iosImage = document.getElementById('iosImage');
-            const iosExtraContent = document.getElementById('iosExtraContent');
-            const revealButton = document.querySelector('.ios-reveal-button');
-            
-            iosImage.style.display = 'none';
-            iosExtraContent.style.display = 'none';
-            
-            revealButton.innerHTML = '<i class="fa-solid fa-eye"></i> PANEL V2';
-            revealButton.onclick = revealIosContent;
-        }
-
-        function revealIosContent2() {
-            const iosImage2 = document.getElementById('iosImage2');
-            const iosExtraContent2 = document.getElementById('iosExtraContent2');
-            const revealButton2 = document.querySelector('.ios-reveal-button-2');
-            
-            iosImage2.style.display = 'block';
-            iosExtraContent2.style.display = 'block';
-            
-            revealButton2.innerHTML = '<i class="fa-solid fa-eye-slash"></i> HIDE PANEL V3';
-            revealButton2.onclick = hideIosContent2;
-            
-            iosImage2.style.animation = 'fadeIn 0.5s ease-in-out';
-            iosExtraContent2.style.animation = 'fadeIn 0.5s ease-in-out 0.2s';
-        }
-
-        function hideIosContent2() {
-            const iosImage2 = document.getElementById('iosImage2');
-            const iosExtraContent2 = document.getElementById('iosExtraContent2');
-            const revealButton2 = document.querySelector('.ios-reveal-button-2');
-            
-            iosImage2.style.display = 'none';
-            iosExtraContent2.style.display = 'none';
-            
-            revealButton2.innerHTML = '<i class="fa-solid fa-eye"></i> PANEL V3';
-            revealButton2.onclick = revealIosContent2;
-        }
-
-        function revealIosContent3() {
-            const iosImage3 = document.getElementById('iosImage3');
-            const iosExtraContent3 = document.getElementById('iosExtraContent3');
-            const revealButton3 = document.querySelector('.ios-reveal-button-3');
-            
-            iosImage3.style.display = 'block';
-            iosExtraContent3.style.display = 'block';
-            
-            revealButton3.innerHTML = '<i class="fa-solid fa-eye-slash"></i> HIDE PANEL V4';
-            revealButton3.onclick = hideIosContent3;
-            
-            iosImage3.style.animation = 'fadeIn 0.5s ease-in-out';
-            iosExtraContent3.style.animation = 'fadeIn 0.5s ease-in-out 0.2s';
-        }
-
-        function hideIosContent3() {
-            const iosImage3 = document.getElementById('iosImage3');
-            const iosExtraContent3 = document.getElementById('iosExtraContent3');
-            const revealButton3 = document.querySelector('.ios-reveal-button-3');
-            
-            iosImage3.style.display = 'none';
-            iosExtraContent3.style.display = 'none';
-            
-            revealButton3.innerHTML = '<i class="fa-solid fa-eye"></i> PANEL V4';
-            revealButton3.onclick = revealIosContent3;
-        }
-
-        function revealIosContent4() {
-            const iosImage4 = document.getElementById('iosImage4');
-            const iosExtraContent4 = document.getElementById('iosExtraContent4');
-            const revealButton4 = document.querySelector('.ios-reveal-button-4');
-            
-            iosImage4.style.display = 'block';
-            iosExtraContent4.style.display = 'block';
-            
-            revealButton4.innerHTML = '<i class="fa-solid fa-eye-slash"></i> HIDE PANEL V5';
-            revealButton4.onclick = hideIosContent4;
-            
-            iosImage4.style.animation = 'fadeIn 0.5s ease-in-out';
-            iosExtraContent4.style.animation = 'fadeIn 0.5s ease-in-out 0.2s';
-        }
-
-        function hideIosContent4() {
-            const iosImage4 = document.getElementById('iosImage4');
-            const iosExtraContent4 = document.getElementById('iosExtraContent4');
-            const revealButton4 = document.querySelector('.ios-reveal-button-4');
-            
-            iosImage4.style.display = 'none';
-            iosExtraContent4.style.display = 'none';
-            
-            revealButton4.innerHTML = '<i class="fa-solid fa-eye"></i> PANEL V5';
-            revealButton4.onclick = revealIosContent4;
-        }
-
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes fadeIn {
-                from { opacity: 0; transform: translateY(10px); }
-                to { opacity: 1; transform: translateY(0); }
-            }
-        `;
-        document.head.appendChild(style);
-
-        window.onclick = function(event) {
-            const modals = document.querySelectorAll('.modal');
-            modals.forEach(modal => {
-                if (event.target === modal) {
-                    modal.style.display = 'none';
-                }
-            });
-        };
-    </script>
 </body>
 </html>
